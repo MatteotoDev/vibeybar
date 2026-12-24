@@ -1,6 +1,6 @@
 cask "vibeybar" do
   version "1.6"
-  sha256 "8c10be88db549c32d3619960fe0311404609e31f500389b165a87e349a85fd18"
+  sha256 "7d7536cc16ca4013a24fb7d2473ca13517918dbf6021c88a70f8fad51bb25f36"
 
   url "https://github.com/MatteotoDev/vibeybar/releases/download/v#{version}/VibeyBar.dmg"
   name "VibeyBar"
