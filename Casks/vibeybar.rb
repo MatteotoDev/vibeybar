@@ -1,11 +1,11 @@
 cask "vibeybar" do
   version "1.6"
-  sha256 "ad92b88f3f2d8b52226ddf272fe38bd490ffb58f00245fe19261e681ee38214b"
+  sha256 "8c10be88db549c32d3619960fe0311404609e31f500389b165a87e349a85fd18"
 
-  url "https://github.com/Matteotoberl/vibeybar/releases/download/v#{version}/VibeyBar.dmg"
+  url "https://github.com/MatteotoDev/vibeybar/releases/download/v#{version}/VibeyBar.dmg"
   name "VibeyBar"
   desc "Touch Bar dashboard for Claude and ChatGPT"
-  homepage "https://github.com/Matteotoberl/vibeybar"
+  homepage "https://github.com/MatteotoDev/vibeybar"
 
   depends_on macos: ">= :ventura"
 

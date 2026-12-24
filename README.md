@@ -78,9 +78,9 @@ To add your own projects, open Projects on the bar and tap Add.
 ### Or with Homebrew
 
 ```sh
-brew tap Matteotoberl/vibeybar https://github.com/Matteotoberl/vibeybar
-brew trust --cask Matteotoberl/vibeybar/vibeybar
-brew install --cask Matteotoberl/vibeybar/vibeybar
+brew tap MatteotoDev/vibeybar https://github.com/MatteotoDev/vibeybar
+brew trust --cask MatteotoDev/vibeybar/vibeybar
+brew install --cask MatteotoDev/vibeybar/vibeybar
 ```
 
 Open VibeyBar afterwards. The macOS warning in step 3 still applies.
@@ -88,7 +88,7 @@ Open VibeyBar afterwards. The macOS warning in step 3 still applies.
 ## Build it yourself
 
 ```sh
-git clone https://github.com/Matteotoberl/vibeybar && cd vibeybar && ./build.sh
+git clone https://github.com/MatteotoDev/vibeybar && cd vibeybar && ./build.sh
 ```
 
 The disk image lands on your Desktop. `./build.sh --update` also installs it over the copy in Applications.
