@@ -10,14 +10,29 @@ I built it because I kept switching to a terminal to see whether an agent had st
 
 ## Moods
 
-| | |
-|---|---|
-| Working | <img src="docs/media/mood-working.png" alt="Working" width="640"> |
-| Replying | <img src="docs/media/mood-replying.png" alt="Replying" width="640"> |
-| Needs you | <img src="docs/media/mood-needs-you.png" alt="Needs you" width="640"> |
-| Done | <img src="docs/media/mood-done.png" alt="Done" width="640"> |
-| Dozing, after 2 quiet minutes | <img src="docs/media/mood-dozing.png" alt="Dozing" width="640"> |
-| Asleep, after 5 | <img src="docs/media/mood-asleep.png" alt="Asleep" width="640"> |
+**Working**
+
+<img src="docs/media/mood-working.png" alt="Working" width="100%">
+
+**Replying**
+
+<img src="docs/media/mood-replying.png" alt="Replying" width="100%">
+
+**Needs you**
+
+<img src="docs/media/mood-needs-you.png" alt="Needs you" width="100%">
+
+**Done**
+
+<img src="docs/media/mood-done.png" alt="Done" width="100%">
+
+**Dozing, after 2 quiet minutes**
+
+<img src="docs/media/mood-dozing.png" alt="Dozing, after 2 quiet minutes" width="100%">
+
+**Asleep, after 5**
+
+<img src="docs/media/mood-asleep.png" alt="Asleep, after 5" width="100%">
 
 ## Make it yours
 
@@ -25,12 +40,21 @@ Open VibeyBar, drag blocks onto the bar and press Apply. Blocks can go anywhere 
 
 <img src="docs/media/07-editor.jpg" alt="The VibeyBar editor" width="100%">
 
-| Preset | |
-|---|---|
-| Focus | <img src="docs/media/preset-focus.png" alt="Focus preset" width="640"> |
-| Music | <img src="docs/media/preset-music.png" alt="Music preset" width="640"> |
-| Web day | <img src="docs/media/preset-webday.png" alt="Web day preset" width="640"> |
-| Minimal | <img src="docs/media/preset-minimal.png" alt="Minimal preset" width="640"> |
+**Focus**
+
+<img src="docs/media/preset-focus.png" alt="Focus preset" width="100%">
+
+**Music**
+
+<img src="docs/media/preset-music.png" alt="Music preset" width="100%">
+
+**Web day**
+
+<img src="docs/media/preset-webday.png" alt="Web day preset" width="100%">
+
+**Minimal**
+
+<img src="docs/media/preset-minimal.png" alt="Minimal preset" width="100%">
 
 Tap a card to jump to that assistant. Hold it, or tap its logo, to open a menu with usage, the current task and shortcuts. If an agent is waiting for an answer, the card turns yellow. VibeyBar never approves anything for you.
 
@@ -50,6 +74,16 @@ To add your own projects, open Projects on the bar and tap Add.
 4. Follow the installer. When it asks for Accessibility, turn on Vibey Touch Bar.
 
 <img src="docs/media/04-installs.jpg" alt="The installer lists everything it adds" width="100%">
+
+### Or with Homebrew
+
+```sh
+brew tap Matteotoberl/vibeybar https://github.com/Matteotoberl/vibeybar
+brew trust --cask Matteotoberl/vibeybar/vibeybar
+brew install --cask Matteotoberl/vibeybar/vibeybar
+```
+
+Open VibeyBar afterwards. The macOS warning in step 3 still applies.
 
 ## Build it yourself
 

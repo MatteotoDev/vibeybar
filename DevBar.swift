@@ -255,7 +255,7 @@ func fetchCodexUsage() {
                 }
                 let outS = win("primary") + "|" + win("secondary")
                 if outS == "-|-|-|-" { log("codex usage: unexpected reply: \(String(data: line, encoding: .utf8) ?? "")") }
-                else { try? outS.write(toFile: "\(DB)/usage.codex", atomically: true, encoding: .utf8); if outS != lastCodexLine { lastCodexLine = outS; log("codex usage: \(outS)") } }
+                else { try? outS.write(toFile: "\(DB)/usage.codex", atomically: true, encoding: .utf8); let pc = outS.split(separator: "|").enumerated().filter { $0.offset % 2 == 0 }.map { String($0.element) }.joined(separator: "|"); if pc != lastCodexLine { lastCodexLine = pc; log("codex usage: \(outS)") } }
                 t.terminate(); return
             }
         }

@@ -83,6 +83,7 @@ AS
 fi
 hdiutil convert "$W/rw.dmg" -format UDZO -imagekey zlib-level=9 -ov -o "$W/VibeyBar.dmg" >"$W/log" 2>&1 || fail "compressing"
 cp -f "$W/VibeyBar.dmg" "$OUT" 2>/dev/null || { OUT="$HOME/.devbar/VibeyBar.dmg"; cp -f "$W/VibeyBar.dmg" "$OUT" || fail "saving"; }
+[ -n "$ZIP" ] && ditto -c -k --keepParent "$W/dmg/VibeyBar.app" "${OUT%.dmg}.zip"
 echo; echo "Disk image: $OUT ($(du -h "$OUT" | cut -f1 | tr -d ' '))"
 if [ "$1" = "--update" ]; then
   echo "Updating the app and your Touch Bar..."
@@ -93,4 +94,4 @@ if [ "$1" = "--update" ]; then
   r=$(LOGIN=$L STATUS=0 HOOKS=0 bash "$T/Contents/Resources/payload/setup.sh" 2>&1); echo "$r" | grep '^[!?]' | cut -c2-
   if echo "$r" | grep -q '^@100'; then echo "Done. Your Touch Bar is running the new version."; echo "VibeyBar will now ask for one permission. Press Allow, then turn on Vibey Touch Bar."; else echo "The bar did not start. See ~/.devbar/devbar.log"; fi
   open "$T"
-else open "$OUT"; fi
+elif [ -z "$NOOPEN" ]; then open "$OUT"; fi
