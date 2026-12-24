@@ -1,0 +1,15 @@
+name: Build
+on:
+  push:
+  pull_request:
+jobs:
+  dmg:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: OUT="$PWD/VibeyBar.dmg" ./build.sh </dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VibeyBar
+          path: VibeyBar.dmg
+          if-no-files-found: error

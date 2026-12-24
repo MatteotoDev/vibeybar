@@ -1,0 +1,66 @@
+#!/bin/bash
+# called by Claude Code / Codex hooks: hook <claude|codex> <EventName>   (JSON arrives on stdin)
+agent="$1"; ev="$2"; in=$(cat); dir="$HOME/.agent-notify"
+MIN_SECONDS=25; AWAY_SECONDS=120; NAG_SECONDS=90; NTFY_TOPIC=""; SKIP_WHEN_WATCHING=1
+[ -f "$dir/config" ] && . "$dir/config"
+now=$(date +%s)
+[ "$agent" = claude ] && name=Claude || name=Codex
+[ "$agent" = claude ] && sdone=Glass || sdone=Hero
+cwd=$(printf '%s' "$in" | sed -nE 's/.*"cwd" *: *"([^"]*)".*/\1/p' | head -1)
+if [ -n "$cwd" ]; then proj=$(basename "$cwd"); echo "$proj" > "$dir/$agent.proj"; else proj=$(cat "$dir/$agent.proj" 2>/dev/null); fi
+[ -z "$proj" ] && proj=session
+[ -n "$cwd" ] && echo "$cwd" > "$dir/last.cwd"
+frontbid() { lsappinfo info -only bundleid "$(lsappinfo front)" 2>/dev/null | sed -nE 's/.*="([^"]*)".*/\1/p'; }
+idle() { ioreg -c IOHIDSystem 2>/dev/null | awk '/HIDIdleTime/ {print int($NF/1000000000); exit}'; }
+fmt() { local s=$1; if [ "$s" -ge 3600 ]; then printf '%dh %02dm' $((s/3600)) $((s%3600/60)); elif [ "$s" -ge 60 ]; then printf '%dm %02ds' $((s/60)) $((s%60)); else printf '%ds' "$s"; fi; }
+watching() { [ "$SKIP_WHEN_WATCHING" = 1 ] && [ -s "$dir/$agent.app" ] && [ "$(frontbid)" = "$(cat "$dir/$agent.app")" ] && [ "$(idle)" -lt 30 ]; }
+notify() { # title message sound
+  local app; app=$(cat "$dir/$agent.app" 2>/dev/null)
+  if command -v terminal-notifier >/dev/null 2>&1; then
+    terminal-notifier -title "$1" -message "$2" -sound "$3" ${app:+-activate "$app"} -group "agent-$agent" >/dev/null 2>&1
+  else
+    local t=${1//\\/\\\\} m=${2//\\/\\\\}; t=${t//\"/\\\"}; m=${m//\"/\\\"}
+    osascript -e "display notification \"$m\" with title \"$t\" sound name \"$3\"" >/dev/null 2>&1
+  fi
+}
+push() { [ -n "$NTFY_TOPIC" ] && [ "$(idle)" -ge "$AWAY_SECONDS" ] && curl -s --max-time 8 -H "Title: $1" -d "$2" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null 2>&1; }
+log() { echo "$(date +%F),$agent,$proj,$1,$2" >> "$dir/log.csv"; }
+case "$ev" in
+  UserPromptSubmit)
+    echo "$now" > "$dir/$agent.start"; echo "$now" > "$dir/$agent.last"; rm -f "$dir/$agent.wait" "$dir/$agent.done"
+    b=$(frontbid); [ -n "$b" ] && echo "$b" > "$dir/$agent.app" ;;
+  PermissionRequest)
+    cmd=$(printf '%s' "$in" | sed -nE 's/.*"command" *: *"(([^"\\]|\\.)*)".*/\1/p' | head -1)
+    tool=$(printf '%s' "$in" | sed -nE 's/.*"tool_name" *: *"([^"]*)".*/\1/p' | head -1)
+    what="${cmd:-${tool:-a tool}}"; what=${what//\\\"/\"}; what=${what//\\n/ }; what=${what//\\\\/\\}; what=${what:0:90}
+    echo "$now" > "$dir/$agent.wait"; echo "$now" > "$dir/$agent.last"
+    watching || notify "$name needs approval · $proj" "$what" Funk
+    push "$name needs approval" "$proj"
+    ( sleep "$NAG_SECONDS"; [ "$(cat "$dir/$agent.wait" 2>/dev/null)" = "$now" ] && { notify "Still waiting · $name · $proj" "Approval pending for $(fmt "$NAG_SECONDS")+" Funk; push "$name still waiting" "$proj"; } ) </dev/null >/dev/null 2>&1 & ;;
+  PreToolUse)
+    tool=$(printf '%s' "$in" | sed -nE 's/.*"tool_name" *: *"([^"]*)".*/\1/p' | head -1)
+    cmd=$(printf '%s' "$in" | sed -nE 's/.*"command" *: *"(([^"\\]|\\.)*)".*/\1/p' | head -1)
+    case "$tool" in
+      Read|Grep|Glob|LS|NotebookRead) a=Reading;;
+      Edit|MultiEdit|Write|NotebookEdit|apply_patch) a=Editing;;
+      WebSearch|WebFetch) a=Searching;;
+      Task|Agent) a=Delegating;;
+      Bash|shell|exec_command|local_shell|unified_exec)
+        case "$cmd" in *test*|*pytest*|*jest*|*vitest*) a=Testing;; *build*|*make*|*xcodebuild*|*tsc*|*compile*) a=Building;; *) a=Running;; esac;;
+      *) a=Working;;
+    esac
+    [ -f "$dir/$agent.start" ] || echo "$now" > "$dir/$agent.start"
+    echo "$a" > "$dir/$agent.act"; echo "$now" > "$dir/$agent.last" ;;
+  PostToolUse)
+    echo "$now" > "$dir/$agent.last"
+    if [ -f "$dir/$agent.wait" ]; then w=$((now-$(cat "$dir/$agent.wait"))); log wait "$w"; rm -f "$dir/$agent.wait"; fi ;;
+  Stop)
+    rm -f "$dir/$agent.wait" "$dir/$agent.act"
+    [ -f "$dir/$agent.start" ] || exit 0
+    d=$((now-$(cat "$dir/$agent.start"))); rm -f "$dir/$agent.start"; log run "$d"; echo "$now $d" > "$dir/$agent.done"
+    if [ "$d" -ge "$MIN_SECONDS" ]; then
+      watching || notify "$name done · $proj" "Took $(fmt "$d")" "$sdone"
+      push "$name done" "$proj · $(fmt "$d")"
+    fi ;;
+esac
+exit 0

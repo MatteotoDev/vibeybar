@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 342" width="760" height="342" role="img" aria-labelledby="t d">
+<title id="t">VibeyBar</title><desc id="d">Vibey the robot hides behind the VibeyBar tile, peeks out, then steps in front of the logo</desc>
+<style>.h{transform-origin:372px 213px;animation:hop 7s infinite}
+.b{opacity:0}
+.f{animation:fr 7s infinite step-end}
+.b{animation:bk 7s infinite step-end}
+.eyes{transform-origin:56px 51px;animation:blink 7s infinite}
+.glow{animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes hop{0.000%{transform:translate(-132px,-58px) rotate(-6deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+8.571%{transform:translate(-132px,-58px) rotate(-6deg);animation-timing-function:cubic-bezier(0.22,0.9,0.3,1)}
+17.143%{transform:translate(64px,-84px) rotate(-1deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+21.429%{transform:translate(64px,-84px) rotate(2.5deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+25.000%{transform:translate(64px,-84px) rotate(-2deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+28.571%{transform:translate(64px,-84px) rotate(-1deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+35.000%{transform:translate(-30px,-70px) rotate(-3deg);animation-timing-function:cubic-bezier(0,0,1,1)}
+38.571%{transform:translate(-30px,-70px) rotate(-3deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+46.429%{transform:translate(122px,0px) rotate(0deg);animation-timing-function:cubic-bezier(0.34,1.56,0.64,1)}
+55.000%{transform:translate(0px,0px) rotate(0deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+62.857%{transform:translate(0px,-5px) rotate(0deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+71.429%{transform:translate(0px,0px) rotate(0deg);animation-timing-function:cubic-bezier(0,0,1,1)}
+81.429%{transform:translate(0px,0px) rotate(0deg);animation-timing-function:cubic-bezier(0.5,0,0.9,0.5)}
+88.571%{transform:translate(122px,0px) rotate(0deg);animation-timing-function:cubic-bezier(0.45,0,0.25,1)}
+100.000%{transform:translate(-132px,-58px) rotate(-6deg);animation-timing-function:cubic-bezier(0,0,1,1)}}
+@keyframes fr{0%{opacity:0}46.143%{opacity:0}46.429%{opacity:1}88.286%{opacity:1}88.571%{opacity:0}100%{opacity:0}}
+@keyframes bk{0%{opacity:1}46.143%{opacity:1}46.429%{opacity:0}88.286%{opacity:0}88.571%{opacity:1}100%{opacity:1}}
+@keyframes blink{0%{transform:scaleY(1)}
+22.143%{transform:scaleY(1)}23.571%{transform:scaleY(.08)}25.000%{transform:scaleY(1)}
+65.000%{transform:scaleY(1)}66.429%{transform:scaleY(.08)}67.857%{transform:scaleY(1)}
+73.571%{transform:scaleY(1)}75.000%{transform:scaleY(.08)}76.429%{transform:scaleY(1)}
+100%{transform:scaleY(1)}}
+@keyframes pulse{from{fill-opacity:.18}to{fill-opacity:.5}}
+@media (prefers-reduced-motion:reduce){.h,.f,.b,.eyes,.glow{animation:none}.f{opacity:1}.b{opacity:0}}
+</style>
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A30"/><stop offset="1" stop-color="#121214"/></linearGradient><linearGradient id="vbHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE9A78"/><stop offset="1" stop-color="#B5583A"/></linearGradient>
+<linearGradient id="vbVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1510"/><stop offset="1" stop-color="#111111"/></linearGradient>
+<linearGradient id="vbPod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE9A78"/><stop offset="1" stop-color="#7A3722"/></linearGradient></defs>
+<g transform="translate(146,0)">
+<g class="b"><g class="h"><g transform="matrix(2.46202 0.43412 -0.43412 2.46202 250.62349 95.13252)">
+<rect x="54" y="12" width="4" height="16" rx="2" fill="#7A3722"/>
+<circle class="glow" cx="56" cy="11" r="9" fill="#FFB86B" fill-opacity="0.3"/>
+<circle cx="56" cy="11" r="5" fill="#FFB86B"/>
+<circle cx="54.5" cy="9.5" r="1.6" fill="#FFFFFF" fill-opacity="0.7"/>
+<rect x="17" y="36" width="8" height="18" rx="4" fill="url(#vbPod)"/>
+<rect x="87" y="36" width="8" height="18" rx="4" fill="url(#vbPod)"/>
+<rect x="22" y="24" width="68" height="48" rx="20" fill="url(#vbHead)"/>
+<rect x="30" y="27" width="34" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.28"/>
+<rect x="29" y="33" width="54" height="32" rx="14" fill="url(#vbVisor)"/>
+<rect x="32" y="35" width="48" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.07"/>
+<circle cx="44" cy="52.5" r="11" fill="#FFB86B" fill-opacity="0.28"/>
+<circle cx="68" cy="52.5" r="11" fill="#FFB86B" fill-opacity="0.28"/>
+<g class="eyes"><rect x="39.5" y="44.5" width="9" height="13" rx="4.5" fill="#FFE6BE"/>
+<rect x="63.5" y="44.5" width="9" height="13" rx="4.5" fill="#FFE6BE"/>
+<circle cx="42.5" cy="48.5" r="1.8" fill="#FFFFFF" fill-opacity="0.85"/>
+<circle cx="66.5" cy="48.5" r="1.8" fill="#FFFFFF" fill-opacity="0.85"/></g>
+</g></g></g>
+<rect x="0.5" y="30.5" width="379" height="289" rx="59.5" fill="url(#tile)" stroke="#3A3A42"/>
+<path fill="#FFFFFF" d="M66.17 154.05 46.94 78.45H61.63L77.62 144.87H79.13L95.11 78.45H109.8L90.58 154.05ZM115.3 154.05V100.48H128.91V154.05ZM122.11 94.22Q118.44 94.22 115.9 91.84Q113.36 89.46 113.36 85.58Q113.36 81.69 115.9 79.31Q118.44 76.94 122.11 76.94Q125.89 76.94 128.37 79.31Q130.86 81.69 130.86 85.58Q130.86 89.46 128.37 91.84Q125.89 94.22 122.11 94.22ZM172.22 155.56Q164.98 155.56 161.09 153.08Q157.2 150.59 155.37 147.57H153.42V154.05H140.03V78.45H153.64V106.64H155.58Q156.77 104.69 158.77 102.96Q160.77 101.24 164.06 100.1Q167.36 98.97 172.22 98.97Q178.7 98.97 184.2 102.15Q189.71 105.34 193.06 111.5Q196.41 117.65 196.41 126.4V128.13Q196.41 136.88 193.06 143.03Q189.71 149.19 184.2 152.37Q178.7 155.56 172.22 155.56ZM168.11 143.68Q174.38 143.68 178.59 139.63Q182.8 135.58 182.8 127.8V126.72Q182.8 118.95 178.64 114.9Q174.48 110.85 168.11 110.85Q161.85 110.85 157.64 114.9Q153.42 118.95 153.42 126.72V127.8Q153.42 135.58 157.64 139.63Q161.85 143.68 168.11 143.68ZM229.34 155.56Q221.35 155.56 215.25 152.16Q209.15 148.76 205.75 142.55Q202.34 136.34 202.34 127.91V126.62Q202.34 118.19 205.69 111.98Q209.04 105.77 215.09 102.37Q221.14 98.97 229.13 98.97Q237.01 98.97 242.84 102.48Q248.68 105.99 251.92 112.2Q255.16 118.41 255.16 126.62V131.26H216.17Q216.38 136.77 220.27 140.22Q224.16 143.68 229.78 143.68Q235.5 143.68 238.2 141.2Q240.9 138.71 242.3 135.69L253.43 141.52Q251.92 144.33 249.05 147.62Q246.19 150.92 241.44 153.24Q236.69 155.56 229.34 155.56ZM216.28 121.11H241.33Q240.9 116.46 237.61 113.66Q234.31 110.85 229.02 110.85Q223.51 110.85 220.27 113.66Q217.03 116.46 216.28 121.11ZM269.08 175.65V163.77H298.24Q301.27 163.77 301.27 160.53V147.03H299.32Q298.46 148.86 296.62 150.7Q294.79 152.54 291.66 153.72Q288.52 154.91 283.66 154.91Q277.4 154.91 272.7 152.05Q268 149.19 265.41 144.11Q262.82 139.04 262.82 132.45V100.48H276.43V131.37Q276.43 137.42 279.4 140.44Q282.37 143.46 287.88 143.46Q294.14 143.46 297.6 139.31Q301.05 135.15 301.05 127.7V100.48H314.66V163.55Q314.66 169.06 311.42 172.35Q308.18 175.65 302.78 175.65Z"/>
+<path fill="#F29A74" d="M49.97 253.41V240.88H59.9V190.34H49.97V177.81H88.85Q95.76 177.81 100.89 180.13Q106.02 182.45 108.88 186.72Q111.74 190.98 111.74 196.92V198Q111.74 203.19 109.8 206.48Q107.86 209.78 105.21 211.56Q102.56 213.34 100.19 214.1V216.04Q102.56 216.69 105.37 218.47Q108.18 220.25 110.18 223.6Q112.18 226.95 112.18 232.35V233.43Q112.18 239.69 109.26 244.17Q106.34 248.66 101.21 251.03Q96.08 253.41 89.28 253.41ZM74.16 240.45H87.55Q92.2 240.45 95.06 238.18Q97.92 235.91 97.92 231.7V230.62Q97.92 226.41 95.11 224.14Q92.3 221.87 87.55 221.87H74.16ZM74.16 208.91H87.34Q91.76 208.91 94.63 206.64Q97.49 204.38 97.49 200.38V199.3Q97.49 195.2 94.68 192.98Q91.87 190.77 87.34 190.77H74.16ZM136.9 254.92Q131.18 254.92 126.64 252.92Q122.11 250.92 119.46 247.09Q116.82 243.26 116.82 237.75Q116.82 232.24 119.46 228.51Q122.11 224.79 126.81 222.9Q131.5 221.01 137.55 221.01H152.24V217.98Q152.24 214.2 149.86 211.77Q147.49 209.34 142.3 209.34Q137.23 209.34 134.74 211.67Q132.26 213.99 131.5 217.66L118.98 213.45Q120.27 209.34 123.13 205.94Q126 202.54 130.8 200.43Q135.61 198.33 142.52 198.33Q153.1 198.33 159.26 203.62Q165.42 208.91 165.42 218.96V238.94Q165.42 242.18 168.44 242.18H172.76V253.41H163.69Q159.69 253.41 157.1 251.46Q154.51 249.52 154.51 246.28V246.17H152.46Q152.02 247.47 150.51 249.57Q149 251.68 145.76 253.3Q142.52 254.92 136.9 254.92ZM139.28 243.9Q145 243.9 148.62 240.72Q152.24 237.53 152.24 232.24V231.16H138.52Q134.74 231.16 132.58 232.78Q130.42 234.4 130.42 237.32Q130.42 240.23 132.69 242.07Q134.96 243.9 139.28 243.9ZM178.7 253.41V199.84H192.09V205.89H194.03Q195.22 202.65 197.97 201.14Q200.73 199.62 204.4 199.62H210.88V211.72H204.18Q199 211.72 195.65 214.47Q192.3 217.23 192.3 222.95V253.41Z"/>
+<g class="f"><g class="h"><g transform="matrix(2.46202 0.43412 -0.43412 2.46202 250.62349 95.13252)">
+<rect x="54" y="12" width="4" height="16" rx="2" fill="#7A3722"/>
+<circle class="glow" cx="56" cy="11" r="9" fill="#FFB86B" fill-opacity="0.3"/>
+<circle cx="56" cy="11" r="5" fill="#FFB86B"/>
+<circle cx="54.5" cy="9.5" r="1.6" fill="#FFFFFF" fill-opacity="0.7"/>
+<rect x="17" y="36" width="8" height="18" rx="4" fill="url(#vbPod)"/>
+<rect x="87" y="36" width="8" height="18" rx="4" fill="url(#vbPod)"/>
+<rect x="22" y="24" width="68" height="48" rx="20" fill="url(#vbHead)"/>
+<rect x="30" y="27" width="34" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.28"/>
+<rect x="29" y="33" width="54" height="32" rx="14" fill="url(#vbVisor)"/>
+<rect x="32" y="35" width="48" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.07"/>
+<circle cx="44" cy="52.5" r="11" fill="#FFB86B" fill-opacity="0.28"/>
+<circle cx="68" cy="52.5" r="11" fill="#FFB86B" fill-opacity="0.28"/>
+<g class="eyes"><rect x="39.5" y="44.5" width="9" height="13" rx="4.5" fill="#FFE6BE"/>
+<rect x="63.5" y="44.5" width="9" height="13" rx="4.5" fill="#FFE6BE"/>
+<circle cx="42.5" cy="48.5" r="1.8" fill="#FFFFFF" fill-opacity="0.85"/>
+<circle cx="66.5" cy="48.5" r="1.8" fill="#FFFFFF" fill-opacity="0.85"/></g>
+</g></g></g>
+</g>
+</svg>

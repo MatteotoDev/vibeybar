@@ -1,0 +1,4 @@
+GSAP and Flip: GreenSock Standard License, https://gsap.com/standard-license
+Inter: SIL Open Font License 1.1, https://github.com/rsms/inter
+Space Grotesk: SIL Open Font License 1.1, https://github.com/floriankarsten/space-grotesk
+Site logos belong to their owners.

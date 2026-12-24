@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>VibeyBar</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file: 'unsafe-inline'; connect-src 'none'">
+<style>
+@font-face{font-family:'Space Grotesk';src:url(sg.woff2) format('woff2');font-weight:300 700}
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900}
+:root{--icons:url(icons.png)}html,body{height:100%;overflow:hidden;background:#17131C;cursor:default}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+
+body{margin:0}
+a{color:#EE9A78}a:hover{color:#FFB86B}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #FFB86B;outline-offset:2px}
+h2,h3,p{margin:0}
+@keyframes swp{0%,100%{translate:0 0}50%{translate:185% 0}}@keyframes jot{from{translate:-1.5px 0}to{translate:1.5px -1px}}@keyframes typ{0%,100%{background-position:16.667% var(--r)}50%{background-position:33.333% var(--r)}}@keyframes pace{0%,100%{translate:-5px 0}50%{translate:5px -1px}}@keyframes hop{0%,100%{translate:0 0}50%{translate:0 -2.5px}}@keyframes shk{0%,34%,100%{translate:0 0}6%,20%{translate:2px 0}13%,27%{translate:-2px 0}}@keyframes nod{0%,70%,100%{translate:0 0}85%{translate:0 2px}}
+@keyframes wig{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+</style></head><body><div id="stage"></div>
+<template id="tpl">
+<div ref="{{rootRef}}" style="position:relative;width:1280px;height:800px;overflow:hidden;background:#17131C url(desk.jpg) 0 40px/1280px 760px no-repeat;color:#F4F2F7;font-family:Inter,system-ui,sans-serif;font-size:13px;user-select:none">
+
+
+<header style="position:relative;z-index:2;background:linear-gradient(#3A3743,#2B2932);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);height:40px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #34323F">
+
+<b style="flex:1;padding-left:0;text-align:center;font-family:'Space Grotesk',sans-serif">VibeyBar</b>
+
+</header>
+
+<section data-t="bar" style="position:relative;z-index:3;box-sizing:border-box;height:{{barH}}px;padding:0 16px;background:linear-gradient(#2B2832,#1D1A22);border-bottom:1px solid rgba(0,0,0,.6);box-shadow:0 10px 26px rgba(0,0,0,.45)">
+<sc-if value="{{isApp}}" hint-placeholder-val="{{false}}"><div style="height:38px;display:flex;align-items:center;gap:12px"><b style="font-size:14px">Your Touch Bar</b><span style="color:{{fitColor}}">{{fitText}}</span><span style="flex:1"></span><button onClick="{{tidy}}" style="border:0;border-radius:8px;min-height:28px;padding:0 14px;font-weight:600;background:#26232C;color:#F4F2F7;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)">Close gaps</button><button onClick="{{restart}}" style="font-size:12px;background:none;border:0;color:#A7A7B0">Run installer again</button><button data-t="edit" onClick="{{toggleEdit}}" aria-pressed="{{edit}}" style="border:0;border-radius:8px;min-height:28px;padding:0 14px;font-weight:600;background:{{editBg}};color:{{editFg}};box-shadow:inset 0 1px 0 rgba(255,255,255,.14)">{{editLabel}}</button></div></sc-if>
+<div data-zone="1" style="position:absolute;left:16px;right:16px;bottom:9px;height:50px;border-radius:11px;background:#000000;box-shadow:inset 0 0 0 1px {{zoneLine}},0 1px 0 rgba(255,255,255,.09)"><sc-if value="{{dragOn}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;border-radius:1px;background:{{midC}}"></span></sc-if><div data-strip="1" style="position:absolute;left:50%;margin-left:-617.5px;top:6.500px;width:1000px;height:30px;transform:scale(1.235);transform-origin:0 0;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif">
+<sc-for list="{{strip}}" as="b" hint-placeholder-count="6">
+<button data-bar="1" data-flip-id="{{b.id}}" onPointerDown="{{b.down}}" onClick="{{b.key}}" aria-label="{{b.aria}}" style="position:absolute;top:0;left:{{b.x}}px;opacity:{{b.op}};z-index:{{b.z}};transition:{{b.tr}};width:{{b.w}}px;height:30px;border:0;border-radius:9px;background:none;color:#FFFFFF;padding:0;text-align:left;box-shadow:{{b.sel}};animation:{{b.wig}};touch-action:none;cursor:grab"><sc-if value="{{b.card}}" hint-placeholder-val="{{false}}"><span style="position:absolute;inset:0;border-radius:9px;background:linear-gradient({{b.top}},#101012);box-shadow:{{b.edge}};overflow:hidden">
+<span style="position:absolute;left:6px;top:3px;width:24px;height:24px;background:var(--icons) {{b.ip}} 0/2800% 100% no-repeat"></span>
+<span style="position:absolute;left:36px;top:1px;width:66px;font-size:11.5px;line-height:14px;font-weight:700;white-space:nowrap">{{b.name}}</span>
+<span style="position:absolute;left:36px;top:16px;width:5px;height:5px;border-radius:3px;background:{{b.dot}}"></span>
+<span style="position:absolute;left:44px;top:13px;width:{{b.sw}}px;font-size:8.5px;line-height:11px;color:#D1D1D1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{b.sub}}</span>
+<span style="position:absolute;left:36px;top:24.5px;width:{{b.lw}}px;height:3.5px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden"><span style="display:block;width:{{b.use}}%;height:3.5px;border-radius:2px;background:{{b.uc}};animation:{{b.sweep}}"></span></span>
+<span style="position:absolute;right:50px;top:1px;width:28px;height:28px;animation:{{b.mv}}"><span style="display:block;width:28px;height:28px;background:url(sprites.png) {{b.fp}}/700% 200% no-repeat;animation:{{b.fa}}"></span></span>
+<sc-if value="{{b.badge}}" hint-placeholder-val="{{false}}"><span style="position:absolute;right:43px;top:3px;color:{{b.acc}};animation:jot .45s ease-in-out infinite alternate"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="display:block"><path d="{{b.bd}}"/></svg></span></sc-if>
+<span style="position:absolute;right:7px;top:2px;font-size:11.5px;line-height:14px;font-weight:600;font-variant-numeric:tabular-nums">{{b.time}}</span><span style="position:absolute;right:7px;top:15px;font-size:10px;line-height:12px;color:#C7C7C7;font-variant-numeric:tabular-nums">{{b.pc}}</span></span></sc-if>
+<sc-if value="{{b.sep}}" hint-placeholder-val="{{false}}"><span style="position:absolute;left:1.5px;top:4px;width:1px;height:22px;background:rgba(255,255,255,.35)"></span></sc-if>
+<sc-if value="{{b.box}}" hint-placeholder-val="{{true}}"><span style="position:absolute;inset:.5px;border-radius:8px;background:{{b.bg}};display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden">
+<sc-if value="{{b.img}}" hint-placeholder-val="{{false}}"><span style="flex:none;width:27px;height:27px;background:var(--icons) {{b.ip}} 0/2800% 100% no-repeat"></span></sc-if>
+<sc-if value="{{b.gl}}" hint-placeholder-val="{{true}}"><span style="flex:none;color:{{b.gc}}"><svg width="{{b.gs}}" height="{{b.gs}}" viewBox="0 0 24 24" fill="{{b.gf}}" stroke="currentColor" stroke-width="{{b.gw}}" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="{{b.d}}"/></svg></span></sc-if>
+<sc-if value="{{b.showText}}" hint-placeholder-val="{{false}}"><span style="position:relative;font-size:11px;font-weight:500;white-space:nowrap">{{b.text}}<sc-if value="{{b.git}}" hint-placeholder-val="{{false}}"><span style="position:absolute;left:0;bottom:-5px;width:5px;height:5px;border-radius:3px;background:#30D158"></span></sc-if></span></sc-if></span></sc-if>
+<sc-if value="{{b.media}}" hint-placeholder-val="{{false}}"><span style="position:absolute;inset:.5px;border-radius:8px;background:{{b.bg}};display:flex;align-items:center;justify-content:space-around"><svg width="22" height="20" viewBox="0 0 24 24" fill="#FFF"><path d="M12 5v14L2 12zM22 5v14l-10-7z"/></svg><svg width="22" height="20" viewBox="0 0 24 24" fill="#FFF"><path d="M2 5l11 7-11 7zM15 5h3v14h-3zM20 5h3v14h-3z"/></svg><svg width="22" height="20" viewBox="0 0 24 24" fill="#FFF"><path d="M2 5l10 7-10 7zM12 5l10 7-10 7z"/></svg></span></sc-if>
+<sc-if value="{{b.clock}}" hint-placeholder-val="{{false}}"><span style="position:absolute;inset:0"><svg width="24" height="12" viewBox="0 0 24 12" style="position:absolute;left:0;top:9px"><rect x="1.500" y="1" width="19" height="9.500" rx="3" fill="none" stroke="#FFF" stroke-opacity=".9"/><rect x="21.500" y="4" width="1.600" height="4" fill="#FFF" opacity=".9"/><rect x="2.800" y="2.400" width="13.500" height="6.800" rx="1.800" fill="#FFF" opacity=".9"/></svg><span style="position:absolute;left:25px;top:1px;font-size:13px;line-height:15px;font-weight:700">{{b.hm}}</span><span style="position:absolute;left:25px;top:15px;font-size:10.5px;line-height:13px;font-weight:600;color:#D9D9D9">82%</span></span></sc-if>
+<sc-if value="{{b.chip}}" hint-placeholder-val="{{false}}"><span style="position:absolute;inset:.75px;border-radius:8px;background:#1C1C1E"><span style="position:absolute;left:8px;top:2px;font-size:8.5px;line-height:10px;color:#B3B3B3">{{b.ct}}</span><span style="position:absolute;right:8px;top:2px;font-size:8.5px;line-height:10px;color:#B3B3B3">{{b.cr}}</span><span style="position:absolute;left:8px;top:13px;font-size:12px;line-height:14px;font-weight:600;color:{{b.cc}};font-variant-numeric:tabular-nums">{{b.cv}}</span><sc-if value="{{b.cbar}}" hint-placeholder-val="{{false}}"><span style="position:absolute;left:51px;right:9px;top:18px;height:5px;border-radius:3px;background:rgba(255,255,255,.16)"><span style="display:block;width:{{b.cp}}%;height:5px;border-radius:3px;background:{{b.cc}}"></span></span></sc-if></span></sc-if><sc-if value="{{edit}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position:absolute;right:-2px;top:-4px;width:11px;height:11px;border-radius:6px;background:#FF453A;font-size:10px;line-height:10px;text-align:center">×</span></sc-if></button>
+</sc-for></div></div>
+</section>
+
+<sc-if value="{{isInstall}}" hint-placeholder-val="{{true}}">
+<div style="position:relative;display:flex;height:692px">
+<nav aria-label="Setup steps" style="width:220px;box-sizing:border-box;padding:24px 14px;background:rgba(27,22,32,.74);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border-right:1px solid #34323F;display:flex;flex-direction:column;gap:0">
+<sc-for list="{{steps}}" as="t" hint-placeholder-count="7"><div aria-current="{{t.now}}" style="position:relative;display:flex;gap:14px;align-items:center;height:46px;padding-left:4px;color:{{t.fg}};font-weight:{{t.wt}}"><span style="position:absolute;left:13px;top:33px;width:2px;height:26px;background:{{t.line}}"></span><span style="box-sizing:border-box;width:20px;height:20px;border-radius:10px;border:2px solid {{t.ring}};background:{{t.dot}};color:#12301D;display:flex;align-items:center;justify-content:center"><sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></sc-if></span>{{t.name}}</div></sc-for>
+<div style="flex:1"></div>
+<p style="padding:14px 4px 0;border-top:1px solid #34323F;color:#A7A7B0;line-height:1.5">Free and open source. You can run this again any time.</p>
+</nav>
+<div style="flex:1;display:flex;flex-direction:column;padding:28px 32px 24px 40px;min-width:0;background:rgba(24,20,28,.8);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);box-shadow:18px 0 50px rgba(0,0,0,.45)">
+<h2 data-in="1" style="font-family:'Space Grotesk',sans-serif;font-size:38px;line-height:1.1;letter-spacing:-.02em">{{stepTitle}}</h2>
+<p data-in="1" style="margin-top:10px;font-size:15px;line-height:1.6;color:#C9C7D2;max-width:640px">{{stepText}}</p>
+
+<div style="flex:1;min-height:0;overflow-y:auto;margin-top:16px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{false}}"><div style="height:6px;flex:none;border-radius:3px;background:#34323F;overflow:hidden"><div style="height:6px;width:{{pct}}%;background:#EE9A78"></div></div></sc-if>
+<div style="border-top:1px solid #4A4758"><sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<div data-in="1" style="border-bottom:1px solid #34323F;padding:13px 0 14px;display:flex;gap:16px">
+<span style="color:{{r.tint}};padding-top:1px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="{{r.d}}"/></svg></span>
+<div style="flex:1;min-width:0"><div style="display:flex;align-items:baseline;gap:10px"><b style="font-size:15px;white-space:nowrap">{{r.name}}</b><span style="color:#A7A7B0">{{r.sub}}</span></div>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{true}}"><p style="margin-top:5px;line-height:1.55;color:#C9C7D2;max-width:570px">{{r.detail}}</p></sc-if></div>
+<sc-if value="{{r.isText}}" hint-placeholder-val="{{false}}"><span style="align-self:center;display:flex;align-items:center;gap:6px;color:{{r.tc}};font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg>{{r.label}}</span></sc-if>
+<sc-if value="{{r.isSwitch}}" hint-placeholder-val="{{false}}"><button role="switch" aria-checked="{{r.on}}" aria-label="{{r.name}}" onClick="{{r.tap}}" style="align-self:center;flex:none;width:50px;height:30px;border-radius:15px;border:0;padding:3px;background:{{r.track}};transition:background .2s"><span style="display:block;width:24px;height:24px;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:translateX({{r.knob}}px);transition:transform .25s cubic-bezier(.3,1.5,.6,1)"></span></button></sc-if>
+<sc-if value="{{r.isBtn}}" hint-placeholder-val="{{false}}"><button onClick="{{r.tap}}" aria-pressed="{{r.on}}" style="align-self:center;flex:none;min-width:92px;min-height:36px;border-radius:9px;border:1px solid {{r.line}};background:{{r.bg}};color:{{r.fg}};font-weight:600">{{r.label}}</button></sc-if>
+</div>
+</sc-for></div>
+
+</div>
+<div style="display:flex;gap:12px;align-items:center;margin-top:16px">
+<button onClick="{{back}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7;visibility:{{backVis}}">Back</button>
+<span style="flex:1"></span>
+<button onClick="{{skip}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:none;border:1px dashed #6A6678;color:#F4F2F7">{{skipLabel}}</button>
+<button onClick="{{next}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#EE9A78;color:#1D1210;opacity:{{nextOp}}">{{nextLabel}}</button>
+</div>
+</div>
+<div aria-hidden="true" style="position:relative;width:330px;flex:none;overflow:hidden;background:linear-gradient(rgba(20,12,18,.25),transparent 40%)">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="10"><span data-star="1" style="position:absolute;left:{{s.x}}px;top:{{s.y}}px;width:{{s.r}}px;height:{{s.r}}px;border-radius:9px;background:{{s.c}};opacity:.35"></span></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isApp}}" hint-placeholder-val="{{false}}">
+<div style="position:relative;height:662px">
+
+
+<div style="display:flex;height:662px">
+<nav data-t="side" aria-label="Block groups" style="width:220px;box-sizing:border-box;padding:12px 0 0;border-right:1px solid rgba(255,255,255,.08);background:rgba(27,22,32,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;flex-direction:column">
+<p style="padding:0 16px 10px;border-bottom:1px solid #302E3A;color:#A7A7B0">Pick a group to open it</p>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8"><button onClick="{{c.tap}}" aria-expanded="{{c.on}}" style="position:relative;display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;border:0;border-bottom:1px solid rgba(255,255,255,.07);padding:4px 10px 4px 16px;background:{{c.bg}};color:#F4F2F7"><span style="position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:{{c.edge}}"></span><span style="display:flex;color:{{c.tint}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{c.d}}"/></svg></span><span style="flex:1;min-width:0"><b>{{c.name}}</b><span style="display:block;margin-top:2px;color:#A7A7B0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.sub}}</span></span><span style="color:#A7A7B0;font-size:12px">{{c.n}}</span></button></sc-for>
+</nav>
+<sc-if value="{{hasCat}}" hint-placeholder-val="{{true}}">
+<section data-t="drawer" data-drawer="1" style="width:310px;box-sizing:border-box;padding:14px;border-right:1px solid rgba(255,255,255,.08);background:rgba(33,28,39,.93);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow-y:auto">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px">{{catName}}</h3>
+<p style="margin:4px 0 12px;color:#B4B2BE;line-height:1.5">{{catText}}</p>
+<div style="border-top:1px solid #4A4758;display:flex;flex-direction:column">
+<sc-for list="{{lib}}" as="l" hint-placeholder-count="6"><button data-lib="1" onPointerDown="{{l.down}}" onClick="{{l.key}}" style="display:flex;gap:12px;align-items:center;text-align:left;min-height:62px;border:0;border-bottom:1px solid #373542;background:none;color:#F4F2F7;padding:8px 0;touch-action:none;cursor:grab"><span style="width:108px;height:44px;box-sizing:border-box;flex:none;border-radius:9px;background:#000000;display:flex;align-items:center;justify-content:center"><span style="height:34px;min-width:36px;box-sizing:border-box;border-radius:7px;background:{{l.bg}};box-shadow:inset 0 1px 0 rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 7px;font-size:11px;font-weight:600;white-space:nowrap"><sc-if value="{{l.isAgent}}" hint-placeholder-val="{{false}}"><span data-mini="1" style="display:block"><span aria-hidden="true" style="flex:none;display:block;width:28px;height:28px;background:url(sprites.png) {{l.fp}}/700% 200% no-repeat"></span></span></sc-if><sc-if value="{{l.plain}}" hint-placeholder-val="{{true}}"><sc-if value="{{l.img}}" hint-placeholder-val="{{false}}"><span style="width:26px;height:26px;background:var(--icons) {{l.ip}} 0/2800% 100% no-repeat"></span></sc-if><sc-if value="{{l.gl}}" hint-placeholder-val="{{true}}"><span style="display:flex;color:{{l.gc}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="{{l.gf}}" stroke="currentColor" stroke-width="{{l.gw}}" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.d}}"/></svg></span></sc-if></sc-if>{{l.text}}</span></span><span style="flex:1;min-width:0"><b>{{l.name}}</b><span style="display:block;margin-top:2px;color:#B4B2BE;font-size:12px;line-height:1.35">{{l.desc}}</span></span><span style="flex:none;font-size:12px;color:{{l.uc}}">{{l.used}}</span></button></sc-for>
+</div>
+</section>
+</sc-if>
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;padding:12px 24px 0;box-sizing:border-box;background:linear-gradient(rgba(24,20,28,.95) 0,rgba(24,20,28,.93) 470px,rgba(24,20,28,.2) 496px,transparent)">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<div data-in="1" style="border-top:2px solid #FFB86B;padding:12px 0 0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1;font-family:'Space Grotesk',sans-serif;font-size:22px">Editing {{selName}}</h3><button onClick="{{closeSel}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7">Done</button></div>
+<p style="color:#B4B2BE">{{selDesc}}</p>
+<label style="display:flex;align-items:center;gap:12px"><span style="width:90px">Label</span><input value="{{selLabel}}" onChange="{{setLabel}}" placeholder="No label" style="flex:1;max-width:260px;min-height:40px;border-radius:10px;border:1px solid #4A4758;background:#1B1A21;color:#F4F2F7;padding:0 12px"></label>
+<div style="display:flex;align-items:center;gap:8px"><span style="width:90px;margin-right:4px">Colour</span><sc-for list="{{colors}}" as="k" hint-placeholder-count="6"><button onClick="{{k.tap}}" aria-label="{{k.name}}" aria-pressed="{{k.on}}" style="width:36px;height:36px;border-radius:18px;background:{{k.c}};border:3px solid {{k.line}}"></button></sc-for></div>
+<div style="display:flex;align-items:center;gap:8px"><span style="width:90px;margin-right:4px">Size</span><sc-for list="{{sizes}}" as="z" hint-placeholder-count="3"><button onClick="{{z.tap}}" aria-pressed="{{z.on}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7;background:{{z.bg}};color:{{z.fg}}">{{z.name}}</button></sc-for></div>
+<sc-if value="{{selAgent}}"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="width:90px;margin-right:4px">When held</span><sc-for list="{{holds}}" as="h" hint-placeholder-count="3"><button onClick="{{h.tap}}" aria-pressed="{{h.on}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7;background:{{h.bg}};color:{{h.fg}}">{{h.name}}</button></sc-for></div></sc-if>
+<div style="display:flex;align-items:center;gap:8px"><span style="width:90px;margin-right:4px">Move to</span><button onClick="{{goLeft}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7">Left</button><button onClick="{{goMid}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7">Middle</button><button onClick="{{goRight}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7">Right</button><span style="flex:1"></span><button onClick="{{remove}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:none;border:1px solid #6A3A3A;color:#FF9C92">Remove from bar</button></div>
+</div>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{true}}">
+<div data-in="1" style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px">Start from a preset</h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><sc-for list="{{presets}}" as="p" hint-placeholder-count="5"><button onClick="{{p.tap}}" aria-pressed="{{p.on}}" style="text-align:left;border:1px solid {{p.line}};border-radius:12px;padding:10px 13px;background:{{p.bg}};color:{{p.fg}}"><b>{{p.name}}</b><br><span style="font-size:12px">{{p.sub}}</span><span aria-hidden="true" style="margin-top:9px;height:30px;background:linear-gradient(#1A191D,#050506 45%);box-shadow:inset 0 0 0 1px #34313B;border-radius:7px;display:flex;align-items:center;gap:4px;padding:0 6px"><sc-for list="{{p.mini}}" as="q" hint-placeholder-count="5"><span style="flex:none;width:{{q.w}}px;height:18px;border-radius:5px;background:#1C1C1E;color:{{q.c}};display:flex;align-items:center;justify-content:center"><sc-if value="{{q.img}}" hint-placeholder-val="{{false}}"><span style="width:16px;height:16px;background:var(--icons) {{q.ip}} 0/2800% 100% no-repeat"></span></sc-if><sc-if value="{{q.gl}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{q.gf}}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{q.d}}"/></svg></sc-if></span></sc-for></span></button></sc-for></div>
+<h3 style="margin-top:2px;padding-top:12px;border-top:1px solid #34323F;font-family:'Space Grotesk',sans-serif;font-size:22px">Try an agent mood</h3>
+<p style="color:#B4B2BE">Vibey acts it out, and the agent cards on your bar change with him.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{moods}}" as="m" hint-placeholder-count="6"><button onClick="{{m.tap}}" aria-pressed="{{m.on}}" style="flex:1;min-width:86px;border:1px solid {{m.line}};border-radius:12px;padding:6px 4px 8px;background:{{m.bg}};color:#F4F2F7;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px"><span aria-hidden="true" style="flex:none;display:block;width:58px;height:58px;background:url(sprites.png) {{m.fp}}/700% 200% no-repeat"></span>{{m.name}}</button></sc-for></div>
+</div>
+</sc-if>
+<span style="flex:1"></span>
+<sc-if value="{{hasMsg}}"><p role="alert" style="margin-bottom:8px;color:#FF9C92">{{msg}}</p></sc-if><div style="display:flex;gap:10px;align-items:center"><button data-t="apply" onClick="{{apply}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#EE9A78;color:#1D1210">{{applyLabel}}</button><button onClick="{{startTour}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#34323F;color:#F4F2F7">Show me around</button></div>
+<div style="height:168px;flex:none">
+</div>
+</main>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{touring}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;z-index:20">
+<div data-spot="1" style="position:absolute;left:640px;top:400px;width:0;height:0;border-radius:14px;box-shadow:0 0 0 3px #FFB86B,0 0 0 2000px rgba(12,10,18,.76)"></div>
+<div data-guide="1" style="position:absolute;left:0;top:0;">
+<div style="width:300px;background:#F4F2F7;color:#1B1A21;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+<b style="font-family:'Space Grotesk',sans-serif;font-size:18px">{{tourTitle}}</b><p style="line-height:1.55">{{tourText}}</p>
+<div style="display:flex;align-items:center;gap:8px"><span style="flex:1;color:#55525F">{{tourCount}}</span><button onClick="{{endTour}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:none;color:#55525F;padding:0 10px">Skip tour</button><button onClick="{{tourNext}}" style="border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:600;background:#EE9A78;color:#1D1210">{{tourLabel}}</button></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<canvas data-v3="1" aria-hidden="true" style="position:absolute;left:0;top:0;width:1280px;height:800px;z-index:25;pointer-events:none"></canvas>
+<button data-hit="1" onClick="{{poke}}" aria-label="Poke Vibey" style="position:absolute;left:0;top:0;z-index:26;border:0;background:none;padding:0;visibility:hidden"></button>
+<div data-say="1" aria-live="polite" style="position:absolute;left:0;top:0;z-index:26;pointer-events:none;visibility:hidden;max-width:230px;background:#F4F2F7;color:#1B1A21;border-radius:14px;padding:9px 14px;font-weight:600;line-height:1.4">{{say}}</div>
+<div data-ghost="1" aria-hidden="true" style="box-shadow:0 12px 26px rgba(0,0,0,.55);position:absolute;left:0;top:0;z-index:30;visibility:hidden;pointer-events:none;background:#EE9A78;color:#1D1210;border-radius:10px;padding:10px 14px;font-weight:600;white-space:nowrap">{{ghost}}</div>
+<div data-rocket="1" aria-hidden="true" style="position:absolute;left:0;top:0;z-index:40;visibility:hidden;pointer-events:none"><svg width="90" height="90" viewBox="0 0 90 90" style="overflow:visible"><g data-flame="1"><path d="M30 60Q8 70 4 86Q22 82 32 62Z" fill="#FF9F0A"/><path d="M29 61Q18 68 14 76Q24 73 31 63Z" fill="#FFE6BE"/></g><path d="M28 62C28 40 46 14 80 10C76 44 50 62 28 62Z" fill="#F4F2F7"/><circle cx="58" cy="32" r="8" fill="#9A8CFF"/><path d="M32 46L18 48L28 58ZM44 58L42 72L32 62Z" fill="#EE9A78"/></svg></div>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:35"><sc-for list="{{bits}}" as="c" hint-placeholder-count="0"><span data-bit="1" style="position:absolute;left:640px;top:420px;width:9px;height:14px;border-radius:2px;background:{{c.c}};opacity:0"></span></sc-for></div>
+</div>
+</template>
+<script src="gsap.min.js"></script><script src="Flip.min.js"></script><script src="vibey.js"></script><script src="rt.js"></script><script src="page.js"></script>
+</body></html>

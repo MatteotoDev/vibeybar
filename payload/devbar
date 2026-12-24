@@ -1,0 +1,69 @@
+#!/bin/bash
+# VibeyBar helper: the Touch Bar buttons call this. Run `~/.devbar/devbar help`.
+DB="$HOME/.devbar"; N="$HOME/.agent-notify"; P="$DB/projects.txt"; mkdir -p "$DB"; touch "$P"
+field() { awk -F'|' -v n="$1" -v c="$2" '$1==n{print $c; exit}' "$P"; }
+active() { local n; n=$(cat "$DB/active" 2>/dev/null); [ -z "$n" ] && n=$(head -1 "$P" | cut -d'|' -f1); printf '%s' "$n"; }
+apath() { field "$(active)" 2; }
+note() { osascript -e 'on run a' -e 'display notification (item 1 of a) with title "VibeyBar"' -e 'end run' "$1" >/dev/null 2>&1; }
+ghurl() { local u; u=$(git -C "$1" remote get-url origin 2>/dev/null) || return
+  u=${u%.git}; case "$u" in git@github.com:*) u="https://github.com/${u#git@github.com:}";; ssh://git@github.com/*) u="https://github.com/${u#ssh://git@github.com/}";; esac
+  case "$u" in https://github.com/*) printf '%s' "$u";; esac; }
+drop() { awk -F'|' -v n="$1" '$1!=n' "$P" > "$P.tmp"; mv "$P.tmp" "$P"; }
+proj_add() { # path [name]
+  local p="${1:-$PWD}" n="$2" g d=""; p=$(cd "$p" 2>/dev/null && pwd) || { echo "no such folder"; return 1; }
+  [ -z "$n" ] && n=$(basename "$p"); n=$(printf '%s' "$n" | tr -d '|')
+  g=$(ghurl "$p"); [ -f "$p/package.json" ] && d="http://localhost:3000"
+  drop "$n"; printf '%s|%s|%s||%s\n' "$n" "$p" "$g" "$d" >> "$P"
+  echo "$n" > "$DB/active"; echo "project added: $n"
+}
+term_run() { # tab title, folder, command: focus the Terminal tab with this title, else open one
+  osascript -e 'on run argv' -e 'set t to item 1 of argv' -e 'set p to item 2 of argv' -e 'set c to item 3 of argv' \
+    -e 'tell application "Terminal"' -e 'activate' \
+    -e 'repeat with w in windows' -e 'repeat with tb in tabs of w' -e 'if custom title of tb is t then' -e 'set selected of tb to true' -e 'set index of w to 1' -e 'return' -e 'end if' -e 'end repeat' -e 'end repeat' \
+    -e 'set l to "cd " & quoted form of p' -e 'if c is not "" then set l to l & " && " & c' \
+    -e 'do script l' -e 'set custom title of selected tab of front window to t' -e 'end tell' -e 'end run' "$1" "$2" "$3" >/dev/null 2>&1
+}
+proj_open() { # name finder|term|claude|codex|github|xcode
+  local n="$1" w="$2" p u x; p=$(field "$n" 2)
+  [ -d "$p" ] || { note "No folder set for $n"; return; }
+  case "$w" in
+    finder) open "$p";;
+    term) term_run "VibeyBar: $n" "$p" "";;
+    claude|codex) term_run "VibeyBar: $n - $w" "$p" "$w";;
+    github) u=$(field "$n" 3); [ -z "$u" ] && u=$(ghurl "$p"); if [ -n "$u" ]; then open -a Safari "$u"; else note "No GitHub repo for $n"; fi;;
+    xcode) x=$(ls -d "$p"/*.xcworkspace "$p"/*.xcodeproj 2>/dev/null | head -1); [ -n "$x" ] && open -a Xcode "$x";;
+  esac
+}
+open_term() { # [focus]
+  local p; p=$(apath); [ -d "$p" ] || p="$HOME"
+  if [ "$1" = focus ] && pgrep -x Terminal >/dev/null; then open -a Terminal; else open -a Terminal "$p"; fi
+}
+ai() { # claude|codex: back to its recent Terminal session or its own app. Never a browser.
+  local a="$1" now last p b=""; now=$(date +%s); last=$(cat "$N/$a.last" 2>/dev/null); last=${last:-0}
+  [ $((now-last)) -lt 1800 ] && b=$(cat "$N/$a.app" 2>/dev/null)
+  case "$b" in com.apple.Terminal|com.googlecode.iterm2|dev.warp.Warp-Stable|com.mitchellh.ghostty) open -b "$b" && return;; esac
+  if [ "$a" = claude ]; then open -a Claude 2>/dev/null && return; else { open -a ChatGPT || open -a Codex; } 2>/dev/null && return; fi
+  p=$(apath); [ -d "$p" ] || p="$HOME"
+  if /bin/zsh -lc "command -v $a" >/dev/null 2>&1; then term_run "VibeyBar: $a" "$p" "$a"; else note "$a is not installed"; fi
+}
+case "$1" in
+  use) if [ -n "$(field "$2" 1)" ]; then echo "$2" > "$DB/active"; note "Active project: $2"; else echo "unknown project: $2"; fi;;
+  open) case "$2" in term) open_term "$3";; folder) p=$(apath); [ -d "$p" ] || p="$HOME"; open "$p";; esac;;
+  ai) ai "$2";;
+  proj-open) proj_open "$2" "$3";;
+  project) case "$2" in
+      add) proj_add "$3" "$4";;
+      rm) drop "$3";;
+      list|"") cat "$P"; echo "active: $(active)";;
+    esac;;
+  doctor) echo "hooks:      claude $(grep -q agent-notify "$HOME/.claude/settings.json" 2>/dev/null && echo ok || echo off), codex $(grep -q agent-notify "$HOME/.codex/hooks.json" 2>/dev/null && echo ok || echo off)"
+    echo "projects:   $(wc -l < "$P" | tr -d ' ')   active: $(active)"
+    echo "claude cli: $(/bin/zsh -lc 'command -v claude' 2>/dev/null || echo not found)   codex cli: $(/bin/zsh -lc 'command -v codex' 2>/dev/null || echo not found)";;
+  *) cat <<H
+devbar project add [PATH] [NAME]   add a project (run inside its folder with no arguments)
+devbar project rm NAME | list      remove or list projects
+devbar use NAME                    set the active project
+devbar doctor                      quick health check
+H
+  ;;
+esac
